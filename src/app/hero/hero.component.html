@@ -1,0 +1,26 @@
+<!-- Hero Section with Carousel -->
+<section id="home" class="hero">
+    <div class="carousel-container">
+        <!-- Carousel Slides -->
+        <div class="carousel-wrapper">
+            <div 
+                class="carousel-slide"
+                *ngFor="let slide of slides; let i = index"
+                [class.active]="i === currentSlide">
+                <img [src]="slide.image" [alt]="slide.title" class="slide-image">
+                <div class="slide-overlay"></div>
+            </div>
+        </div>
+
+        <!-- CTA Section Overlay on First Carousel -->
+        <div class="cta-overlay">
+            <div class="container">
+                <div class="hero-content">
+                    <h3>{{ slides[currentSlide].title }}</h3>
+                    <p>{{ slides[currentSlide].subtitle }}</p>
+                    <a href="#services" class="btn btn-primary">Découvrir nos services</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

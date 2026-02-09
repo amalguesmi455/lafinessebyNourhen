@@ -1,0 +1,42 @@
+<!-- Services Section -->
+<section class="services">
+    <div class="container">
+        <h2 class="section-title">Nos Services</h2>
+        
+        <!-- Category Filters -->
+        <div class="filters">
+            <button 
+                *ngFor="let cat of categories" 
+                class="filter-btn" 
+                [class.active]="selectedCategory === cat.value"
+                (click)="selectedCategory = cat.value">
+                {{ cat.label }}
+            </button>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+            <div 
+                *ngFor="let service of filteredServices" 
+                class="service-card" 
+                [attr.data-category]="service.category">
+                <div class="service-header">
+                    <h3>{{ service.name }}</h3>
+                    <button 
+                        class="favorite-btn" 
+                        [class.active]="service.isFavorite"
+                        (click)="toggleFavorite(service)"
+                        [title]="service.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'">
+                        <i [ngClass]="service.isFavorite ? 'fas fa-heart' : 'far fa-heart'"></i>
+                    </button>
+                </div>
+                <p class="service-category">{{ service.category | titlecase }}</p>
+                <p class="service-price">{{ service.price }} DT</p>
+            </div>
+        </div>
+
+        <div *ngIf="filteredServices.length === 0" class="no-services">
+            <p>Aucun service trouvé dans cette catégorie</p>
+        </div>
+    </div>
+</section>

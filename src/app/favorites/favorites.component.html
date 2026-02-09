@@ -1,0 +1,42 @@
+<!-- Favorites Section -->
+<section class="favorites-section">
+    <div class="container">
+        <h2 class="section-title">Mes Favoris</h2>
+        
+        <div *ngIf="favorites.length > 0; else emptyState" class="favorites-content">
+            <div class="services-grid">
+                <div 
+                    *ngFor="let service of favorites" 
+                    class="service-card" 
+                    [attr.data-category]="service.category">
+                    <div class="service-header">
+                        <h3>{{ service.name }}</h3>
+                        <button 
+                            class="favorite-btn active" 
+                            (click)="toggleFavorite(service)"
+                            title="Retirer des favoris">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <p class="service-category">{{ service.category | titlecase }}</p>
+                    <p class="service-price">{{ service.price }} DT</p>
+                </div>
+            </div>
+            
+            <div class="favorites-total">
+                <div class="total-box">
+                    <h3>Total estimé</h3>
+                    <p class="total-price">{{ getTotalPrice() }} DT</p>
+                </div>
+            </div>
+        </div>
+
+        <ng-template #emptyState>
+            <div class="empty-state">
+                <i class="fas fa-heart"></i>
+                <p>Aucun service favori pour le moment</p>
+                <p class="empty-subtitle">Cliquez sur le cœur pour ajouter vos services préférés</p>
+            </div>
+        </ng-template>
+    </div>
+</section>

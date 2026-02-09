@@ -1,0 +1,24 @@
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo" routerLink="home">
+                <img src="../logo.png" alt="La Finesse Logo" class="logo-img" routerLink="home">
+                <div class="logo-text">
+                <label>La Finesse</label>
+                <p>By Nourhen</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <a routerLink="home" class="nav-link active">Accueil</a>
+                <a routerLink="services" class="nav-link">Services</a>
+                <a routerLink="favorites" class="nav-link">
+                    Favoris
+                    <span class="favorites-count" id="favCount">0</span>
+                </a>
+                <a routerLink="contact" class="nav-link">Contact</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
